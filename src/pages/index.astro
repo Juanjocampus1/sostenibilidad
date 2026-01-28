@@ -1,11 +1,322 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { Dashboard } from '../components/dashboard';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Inicio">
+	<!-- Hero Section -->
+	<section class="hero">
+		<div class="hero-content">
+			<div class="hero-text">
+				<span class="hero-badge">🌿 EcoData Solutions S.L.</span>
+				<h1 class="hero-title">
+					Indicadores de<br/>
+					<span class="text-gradient">Sostenibilidad</span>
+				</h1>
+				<p class="hero-description">
+					Sistema integral de gestión de indicadores de digitalización y sostenibilidad. 
+					Monitorea, analiza y gestiona los KPIs ambientales de tu organización.
+				</p>
+				<div class="hero-buttons">
+					<a href="/indicadores" class="btn-primary-hero">
+						📊 Ver Indicadores
+					</a>
+					<a href="/galeria" class="btn-outline-hero">
+						🖼️ Galería
+					</a>
+				</div>
+			</div>
+			<div class="hero-visual">
+				<div class="hero-card card-1">
+					<span class="card-icon">🌱</span>
+					<span class="card-label">Ambiental</span>
+				</div>
+				<div class="hero-card card-2">
+					<span class="card-icon">💻</span>
+					<span class="card-label">Tecnológico</span>
+				</div>
+				<div class="hero-card card-3">
+					<span class="card-icon">👥</span>
+					<span class="card-label">Social</span>
+				</div>
+				<div class="hero-card card-4">
+					<span class="card-icon">💰</span>
+					<span class="card-label">Económico</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Features Section -->
+	<section class="features">
+		<h2 class="section-title">¿Qué puedes hacer?</h2>
+		<div class="features-grid">
+			<div class="feature-card">
+				<div class="feature-icon">📊</div>
+				<h3>Gestionar Indicadores</h3>
+				<p>Crea, edita y elimina indicadores de sostenibilidad con un sistema CRUD completo.</p>
+			</div>
+			<div class="feature-card">
+				<div class="feature-icon">🔍</div>
+				<h3>Filtrar y Buscar</h3>
+				<p>Encuentra rápidamente los indicadores que necesitas con filtros avanzados.</p>
+			</div>
+			<div class="feature-card">
+				<div class="feature-icon">📈</div>
+				<h3>Visualizar Datos</h3>
+				<p>Dashboard interactivo con estadísticas y gráficos de tus indicadores.</p>
+			</div>
+			<div class="feature-card">
+				<div class="feature-icon">🖼️</div>
+				<h3>Galería Inspiracional</h3>
+				<p>Explora imágenes sobre sostenibilidad y medio ambiente.</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Dashboard Section -->
+	<section class="dashboard-section">
+		<Dashboard client:load />
+	</section>
 </Layout>
+
+<style>
+	/* Hero Section */
+	.hero {
+		padding: 40px 0 60px;
+	}
+
+	.hero-content {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 60px;
+		align-items: center;
+	}
+
+	.hero-badge {
+		display: inline-block;
+		background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+		color: #15803d;
+		padding: 8px 16px;
+		border-radius: 100px;
+		font-weight: 600;
+		font-size: 0.9rem;
+		margin-bottom: 20px;
+	}
+
+	.hero-title {
+		font-size: 3.5rem;
+		font-weight: 800;
+		line-height: 1.1;
+		margin-bottom: 24px;
+		color: #1f2937;
+	}
+
+	.text-gradient {
+		background: linear-gradient(135deg, #16a34a 0%, #14b8a6 100%);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+	}
+
+	.hero-description {
+		font-size: 1.15rem;
+		color: #6b7280;
+		line-height: 1.7;
+		margin-bottom: 32px;
+	}
+
+	.hero-buttons {
+		display: flex;
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+
+	.btn-primary-hero {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 16px 32px;
+		background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+		color: white;
+		text-decoration: none;
+		border-radius: 12px;
+		font-weight: 600;
+		font-size: 1rem;
+		transition: all 0.3s ease;
+		box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+	}
+
+	.btn-primary-hero:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 8px 25px rgba(22, 163, 74, 0.4);
+	}
+
+	.btn-outline-hero {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 16px 32px;
+		background: transparent;
+		color: #16a34a;
+		text-decoration: none;
+		border-radius: 12px;
+		font-weight: 600;
+		font-size: 1rem;
+		border: 2px solid #16a34a;
+		transition: all 0.3s ease;
+	}
+
+	.btn-outline-hero:hover {
+		background: #dcfce7;
+	}
+
+	/* Hero Visual */
+	.hero-visual {
+		position: relative;
+		height: 400px;
+	}
+
+	.hero-card {
+		position: absolute;
+		background: white;
+		padding: 20px 28px;
+		border-radius: 16px;
+		box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		animation: float 3s ease-in-out infinite;
+	}
+
+	.card-icon {
+		font-size: 2rem;
+	}
+
+	.card-label {
+		font-weight: 600;
+		color: #1f2937;
+	}
+
+	.card-1 {
+		top: 20px;
+		left: 40px;
+		animation-delay: 0s;
+	}
+
+	.card-2 {
+		top: 100px;
+		right: 20px;
+		animation-delay: 0.5s;
+	}
+
+	.card-3 {
+		bottom: 120px;
+		left: 20px;
+		animation-delay: 1s;
+	}
+
+	.card-4 {
+		bottom: 40px;
+		right: 60px;
+		animation-delay: 1.5s;
+	}
+
+	@keyframes float {
+		0%, 100% { transform: translateY(0); }
+		50% { transform: translateY(-10px); }
+	}
+
+	/* Features Section */
+	.features {
+		padding: 60px 0;
+	}
+
+	.section-title {
+		text-align: center;
+		font-size: 2rem;
+		font-weight: 700;
+		color: #1f2937;
+		margin-bottom: 40px;
+	}
+
+	.features-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		gap: 24px;
+	}
+
+	.feature-card {
+		background: white;
+		padding: 32px;
+		border-radius: 16px;
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+		border: 1px solid #e5e7eb;
+		text-align: center;
+		transition: all 0.3s ease;
+	}
+
+	.feature-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+	}
+
+	.feature-icon {
+		font-size: 3rem;
+		margin-bottom: 16px;
+	}
+
+	.feature-card h3 {
+		font-size: 1.25rem;
+		font-weight: 600;
+		color: #1f2937;
+		margin-bottom: 12px;
+	}
+
+	.feature-card p {
+		color: #6b7280;
+		font-size: 0.95rem;
+		line-height: 1.6;
+	}
+
+	/* Dashboard Section */
+	.dashboard-section {
+		padding: 40px 0 60px;
+	}
+
+	/* Responsive */
+	@media (max-width: 1024px) {
+		.hero-content {
+			grid-template-columns: 1fr;
+			gap: 40px;
+		}
+
+		.hero-title {
+			font-size: 2.5rem;
+		}
+
+		.hero-visual {
+			height: 300px;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.hero-title {
+			font-size: 2rem;
+		}
+
+		.hero-buttons {
+			flex-direction: column;
+		}
+
+		.btn-primary-hero,
+		.btn-outline-hero {
+			width: 100%;
+			justify-content: center;
+		}
+
+		.hero-visual {
+			display: none;
+		}
+	}
+</style>
